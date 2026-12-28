@@ -8,6 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#092b58 0%,#eaf2fc 34%,#f7f9fd 100%);color:#202938;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:620px;margin:auto;padding:18px 16px 40px;background:linear-gradient(180deg,rgba(7,35,73,.97) 0,rgba(7,35,73,.97) 150px,transparent 150px);min-height:100vh}
 h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:4px 0 3px;color:#fff}.hint{font-size:13px;color:#c5d7ee;margin-bottom:22px}
+.reminderbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px 0 12px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.12);color:#eaf3ff;font-size:12px}.reminderbar button{padding:8px 11px;font-size:12px;white-space:nowrap}
 .tabs{display:flex;align-items:center;gap:14px;overflow-x:auto;border-bottom:1px solid #dfe7f2;margin:12px 0 16px;background:#fff;border-radius:15px 15px 0 0;padding:0 10px}.tab-actions{display:flex;gap:6px;margin-left:auto;flex-shrink:0}.tab-actions button{padding:7px 10px;font-size:12px;border-radius:9px;white-space:nowrap}.tabs label{white-space:nowrap;flex-shrink:0}
 .tabs label{padding:10px 2px 12px;color:#7b8491;font-size:15px;cursor:pointer}
 .tabs input{accent-color:#276bd2;margin-right:6px}
@@ -35,6 +36,7 @@ button{border:0;border-radius:11px;padding:11px 18px;background:linear-gradient(
 </style></head>
 <body><main>
 <h1>My Writing Pad</h1><div class="hint">A simple place to write down your tasks.</div>
+<div class="reminderbar"><span id="reminderStatus">🔔 Reminders are off</span><button type="button" id="enableReminders">Enable Reminders</button></div>
 <div class="summary" id="summaryCards">
 <button class="sumcard" data-filter="today"><b>🔴 T</b><span id="cnt-today">0</span></button>
 <button class="sumcard" data-filter="tomorrow"><b>🟠 T+1</b><span id="cnt-tomorrow">0</span></button>
@@ -89,5 +91,42 @@ $('addBtn').onclick=()=>{const text=$('newTask').value.trim();if(!text)return;co
 
 window.toggleItem=id=>{const task=items.find(x=>x.id===id);if(!task)return;if(!task.done&&(task.daily||['daily','weekly','monthly'].includes(task.repeat||'none'))){const upcoming={...task,id:String(Date.now())+Math.random().toString(16).slice(2),due:nextDue(task.due,task.repeat),done:false};items=items.map(x=>x.id===id?{...x,done:true}:x);items.unshift(upcoming)}else items=items.map(x=>x.id===id?{...x,done:!x.done}:x);save()};
 window.deleteItem=id=>{items=items.filter(x=>x.id!==id);save()};
+
+const REMINDER_KEY='mwp_notified_reminders_v1';
+function readNotified(){try{return JSON.parse(localStorage.getItem(REMINDER_KEY)||'{}')}catch(e){return {}}}
+function reminderPermissionStatus(){
+ const status=$('reminderStatus'),btn=$('enableReminders');
+ if(!('Notification' in window)){status.textContent='🔔 Notifications are not supported in this browser';btn.disabled=true;return}
+ if(Notification.permission==='granted'){status.textContent='🔔 Reminders enabled';btn.textContent='Enabled';btn.disabled=true}
+ else if(Notification.permission==='denied'){status.textContent='🔕 Notifications blocked — allow them in browser site settings';btn.textContent='Blocked'}
+ else{status.textContent='🔔 Reminders are off';btn.textContent='Enable Reminders'}
+}
+$('enableReminders').addEventListener('click',async()=>{
+ if(!('Notification' in window)){alert('Notifications are not supported in this browser.');return}
+ try{const permission=await Notification.requestPermission();reminderPermissionStatus();if(permission==='granted'){checkReminders();alert('Reminders enabled. The app checks due tasks while it is open. For reliable alerts when fully closed, server push or a native Android app is required.')}}catch(e){alert('Could not enable notifications. Please check browser permissions.')}
+});
+function checkReminders(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=new Date(),notified=readNotified();let changed=false;
+ items.forEach(x=>{
+   if(x.done||!x.due||!x.dueTime)return;
+   const dueAt=new Date(x.due+'T'+x.dueTime+':00');
+   if(Number.isNaN(dueAt.getTime())||now<dueAt)return;
+   const stamp=x.id+'|'+x.due+'|'+x.dueTime;
+   if(notified[stamp])return;
+   try{
+     const n=new Notification('My Writing Pad — Task Due',{body:x.text,tag:'mwp-'+String(x.id),icon:'./icon-192.png'});
+     n.onclick=()=>{window.focus();n.close()};
+     notified[stamp]=Date.now();changed=true;
+   }catch(e){}
+ });
+ if(changed)localStorage.setItem(REMINDER_KEY,JSON.stringify(notified));
+}
+reminderPermissionStatus();
+checkReminders();
+setInterval(checkReminders,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+window.addEventListener('focus',checkReminders);
+
 applyPendingRollover();if(!categories.includes('Personal'))categories.push('Personal');renderTabs();if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();syncNative();
 </script></body></html>
