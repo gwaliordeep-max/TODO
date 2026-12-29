@@ -6,39 +6,51 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#092b58 0%,#eaf2fc 34%,#f7f9fd 100%);color:#202938;font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:620px;margin:auto;padding:18px 16px 40px;background:linear-gradient(180deg,rgba(7,35,73,.97) 0,rgba(7,35,73,.97) 150px,transparent 150px);min-height:100vh}
-h1{font-size:25px;font-weight:800;letter-spacing:-.6px;margin:4px 0 3px;color:#fff}.hint{font-size:13px;color:#c5d7ee;margin-bottom:22px}
-.reminderbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-10px 0 12px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.12);color:#eaf3ff;font-size:12px}.reminderbar button{padding:8px 11px;font-size:12px;white-space:nowrap}
-.syncbar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin:0 0 12px;padding:9px 11px;border-radius:12px;background:#fff;color:#526071;font-size:12px;box-shadow:0 3px 10px rgba(24,53,91,.06)}.syncbar button{padding:8px 10px;font-size:12px;white-space:nowrap}
-.tabs{display:flex;align-items:center;gap:14px;overflow-x:auto;border-bottom:1px solid #dfe7f2;margin:12px 0 16px;background:#fff;border-radius:15px 15px 0 0;padding:0 10px}.tab-actions{display:flex;gap:6px;margin-left:auto;flex-shrink:0}.tab-actions button{padding:7px 10px;font-size:12px;border-radius:9px;white-space:nowrap}.tabs label{white-space:nowrap;flex-shrink:0}
-.tabs label{padding:10px 2px 12px;color:#7b8491;font-size:15px;cursor:pointer}
+main{max-width:620px;margin:auto;padding:12px 12px 28px;background:linear-gradient(180deg,rgba(7,35,73,.97) 0,rgba(7,35,73,.97) 150px,transparent 150px);min-height:100vh}
+h1{font-size:21px;font-weight:800;letter-spacing:-.6px;margin:4px 0 3px;color:#fff} .hint{font-size:11px;color:#c5d7ee;margin-bottom:22px}
+.reminderbar{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:-8px 0 8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.12);color:#eaf3ff;font-size:12px}.reminderbar button{padding:8px 11px;font-size:12px;white-space:nowrap}
+.syncbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:0 0 8px;padding:6px 8px;border-radius:12px;background:#fff;color:#526071;font-size:12px;box-shadow:0 3px 10px rgba(24,53,91,.06)}.syncbar button{padding:8px 10px;font-size:12px;white-space:nowrap}
+ .tabs{display:flex;align-items:center;gap:9px;overflow-x:auto;border-bottom:1px solid #dfe7f2;margin:12px 0 16px;background:#fff;border-radius:15px 15px 0 0;padding:0 10px}.tab-actions{display:flex;gap:6px;margin-left:auto;flex-shrink:0}.tab-actions button{padding:7px 10px;font-size:12px;border-radius:9px;white-space:nowrap}.tabs label{white-space:nowrap;flex-shrink:0}
+ .tabs label{padding:7px 2px 8px;color:#7b8491;font-size:15px;cursor:pointer}
 .tabs input{accent-color:#276bd2;margin-right:6px}
 .tabs label:has(input:checked){color:#1769d2;font-weight:650;border-bottom:2px solid #1769d2}
-textarea{display:block;width:100%;min-height:112px;border:0;outline:0;resize:vertical;font:16px/1.8 system-ui,sans-serif;color:#202938;padding:8px 2px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#e9eef5 35px,#fff 36px);border-radius:0}
+textarea{display:block;width:100%;min-height:76px;border:0;outline:0;resize:vertical;font:16px/1.8 system-ui,sans-serif;color:#202938;padding:8px 2px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 34px,#e9eef5 35px,#fff 36px);border-radius:0}
 textarea::placeholder{color:#a5adba}
 .due-label{display:block;font-size:13px;color:#8993a2;margin:12px 2px 3px}
-#dueDate,#dueTime{display:block;width:100%;min-width:0;border:1px solid #dce5f1;border-radius:11px;padding:10px 8px;margin:0;background:#fff;color:#526071;font:13px system-ui,sans-serif;outline:none}
-.entrybar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 25px}
+#dueDate,#dueTime{display:block;width:100%;min-width:0;border:1px solid #dce5f1;border-radius:8px;padding:7px 6px;margin:0;background:#fff;color:#526071;font:13px system-ui,sans-serif;outline:none}
+.entrybar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 14px}
 .daily{font-size:13px;color:#707b89;display:flex;align-items:center;gap:7px}.daily input{accent-color:#1769d2;width:17px;height:17px}
 #repeat{width:100%;min-width:0;border:1px solid #dce5f1;border-radius:11px;padding:10px 7px;margin:0;background:#fff;color:#526071;font:13px system-ui,sans-serif;outline:none}
-.due-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:7px;margin:8px 0 10px}.due-row label{display:block;font-size:11px;color:#7c8ba0;margin:0 0 4px 2px}
-.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 6px}.sumcard{border:1px solid #dce6f5;border-radius:16px;padding:10px 8px;background:linear-gradient(145deg,#fff,#edf4ff);color:#29476f;text-align:center;box-shadow:0 6px 16px rgba(4,24,52,.16);min-height:68px}.sumcard b{display:block;font-size:12px;letter-spacing:.3px}.sumcard span{display:block;font-size:21px;font-weight:800;margin-top:2px}.sumcard.active{background:#dceaff;border-color:#7eabe9;color:#1258ac;transform:translateY(-1px)}.entry{background:rgba(255,255,255,.94);border-radius:15px;margin:9px 0;padding:14px 11px;border:1px solid #dce6f2;box-shadow:0 5px 15px rgba(24,53,91,.07)}
-.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:8px 0 10px;scrollbar-width:thin}.filters button{white-space:nowrap;flex-shrink:0;padding:8px 12px;border:1px solid #e3e9f1;background:#fff;color:#667386;font-size:12px;font-weight:550}.filters button.active{background:#eaf2ff;border-color:#9dbff4;color:#1769d2}
-button{border:0;border-radius:11px;padding:11px 18px;background:linear-gradient(135deg,#1769d2,#2f83e8);color:white;font-size:14px;font-weight:650;box-shadow:0 4px 10px rgba(23,105,210,.16)}
+.due-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;margin:6px 0 7px}.due-row label{display:block;font-size:11px;color:#7c8ba0;margin:0 0 4px 2px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:9px 0 5px}.sumcard{border:1px solid #dce6f5;border-radius:10px;padding:6px 6px;background:linear-gradient(145deg,#fff,#edf4ff);color:#29476f;text-align:center;box-shadow:0 6px 16px rgba(4,24,52,.16);min-height:48px}.sumcard b{display:block;font-size:10px;letter-spacing:.3px} .sumcard span{display:block;font-size:16px;font-weight:800;margin-top:2px}.sumcard.active{background:#dceaff;border-color:#7eabe9;color:#1258ac;transform:translateY(-1px)}.entry{background:rgba(255,255,255,.94);border-radius:10px;margin:5px 0;padding:8px 7px;border:1px solid #dce6f2;box-shadow:0 5px 15px rgba(24,53,91,.07)}
+ .filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;margin:8px 0 10px;scrollbar-width:thin}.filters button{white-space:nowrap;flex-shrink:0;padding:6px 9px;border:1px solid #e3e9f1;background:#fff;color:#667386;font-size:12px;font-weight:550}.filters button.active{background:#eaf2ff;border-color:#9dbff4;color:#1769d2}
+button{border:0;border-radius:8px;padding:8px 12px;background:linear-gradient(135deg,#1769d2,#2f83e8);color:white;font-size:14px;font-weight:650;box-shadow:0 4px 10px rgba(23,105,210,.16)}
 .sectiontitle{font-size:14px;color:#8a94a2;margin:0 0 8px;font-weight:600}
 .entries{border-top:1px solid #edf0f4}
-.entry{display:flex;align-items:flex-start;gap:11px;padding:13px 2px;border-bottom:1px solid #edf0f4}
+.entry{display:flex;align-items:flex-start;gap:8px;padding:8px 2px;border-bottom:1px solid #edf0f4}
 .entry input{width:18px;height:18px;margin:3px 0 0;accent-color:#1769d2;flex-shrink:0}
-.entrytext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
+.entrytext{flex:1;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;font-size:13px}
 .entry.done .entrytext{text-decoration:line-through;color:#a0a8b3}
 .entry small{display:block;color:#a0a8b3;font-size:11px;margin-top:4px}
 .del{background:transparent;color:#9aa3af;padding:2px 5px;font-size:18px;font-weight:400}
 .empty{color:#a0a8b3;font-size:14px;padding:18px 2px}
+
+body.theme-light{background:linear-gradient(160deg,#e9eef5 0%,#f8fafc 38%,#fff 100%);color:#202938}
+body.theme-light main{background:linear-gradient(180deg,#f5f7fb 0,#f5f7fb 125px,transparent 125px)}
+body.theme-light h1{color:#203047}body.theme-light .hint{color:#64748b}
+body.theme-dark{background:#101722;color:#e5eaf1}body.theme-dark main{background:linear-gradient(180deg,#172334 0,#172334 125px,transparent 125px)}
+body.theme-dark .tabs,body.theme-dark .entry,body.theme-dark textarea,body.theme-dark .syncbar{background:#202d3d;color:#e5eaf1;border-color:#39495d}
+body.theme-dark .sumcard{background:#26384d;color:#e5eaf1;border-color:#40556f}body.theme-dark .sumcard.active{background:#355779}
+body.theme-dark #dueDate,body.theme-dark #dueTime,body.theme-dark #repeat{background:#202d3d;color:#e5eaf1;border-color:#42546a}
+body.theme-dark .tabs label{color:#bdc8d7}body.theme-dark .entrytext{color:#e5eaf1}
+body.theme-green{background:linear-gradient(160deg,#14532d 0%,#e8f5ec 35%,#f7fcf8 100%)}
+body.theme-green main{background:linear-gradient(180deg,rgba(15,65,38,.97) 0,rgba(15,65,38,.97) 125px,transparent 125px)}
+body.theme-green .sumcard{background:linear-gradient(145deg,#fff,#e8f5ec);color:#20583a}
 </style></head>
 <body><main>
 <h1>My Writing Pad</h1><div class="hint">A simple place to write down your tasks.</div>
 <div class="reminderbar"><span id="reminderStatus">🔔 Reminders are off</span><button type="button" id="enableReminders">Enable Reminders</button></div>
-<div class="syncbar"><span id="syncStatus">☁️ Local only</span><button type="button" id="googleSignIn">Sign in with Google</button><button type="button" id="googleSignOut" hidden>Sign out</button></div>
+<div class="syncbar"><span id="syncStatus">☁️ Local only</span><button type="button" id="googleSignIn">Sign in with Google</button><button type="button" id="googleSignOut" hidden>Sign out</button><select id="themeSelect" aria-label="Theme" style="padding:6px 8px;border:1px solid #dce5f1;border-radius:8px;background:white;color:#526071;font-size:12px"><option value="blue">Blue</option><option value="light">Light</option><option value="dark">Dark</option><option value="green">Green</option></select></div>
 <div class="summary" id="summaryCards">
 <button class="sumcard" data-filter="today"><b>🔴 T</b><span id="cnt-today">0</span></button>
 <button class="sumcard" data-filter="tomorrow"><b>🟠 T+1</b><span id="cnt-tomorrow">0</span></button>
@@ -157,6 +169,15 @@ const firebaseConfig = {
   appId: "1:233929145674:web:c370310a7bb32bec14d5b3"
 };
 const app = initializeApp(firebaseConfig);
+const themeSelect = document.getElementById('themeSelect');
+const savedTheme = localStorage.getItem('mwp_theme') || 'blue';
+document.body.classList.add('theme-' + savedTheme);
+themeSelect.value = savedTheme;
+themeSelect.addEventListener('change', () => {
+  document.body.classList.remove('theme-blue','theme-light','theme-dark','theme-green');
+  document.body.classList.add('theme-' + themeSelect.value);
+  localStorage.setItem('mwp_theme', themeSelect.value);
+});
 const auth = getAuth(app);
 const db = getFirestore(app);
 const provider = new GoogleAuthProvider();
